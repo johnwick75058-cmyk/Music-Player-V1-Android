@@ -11,8 +11,13 @@ workflows:
         script: |
           npm install
           npm run build
-      - name: Sync Capacitor & build APK
+      - name: Add Android platform & build APK
         script: |
+          if [ ! -d "android" ]; then
+            CAP_VER=$(node -p "require('./node_modules/@capacitor/core/package.json').version")
+            npm install "@capacitor/android@$CAP_VER" --legacy-peer-deps
+            npx cap add android
+          fi
           npx cap sync android
           cd android
           chmod +x gradlew
